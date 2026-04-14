@@ -1,0 +1,89 @@
+/* ── RoomCraft AI – Global Styles ─────────────────────────────────────────── */
+
+:root {
+  --bg:          #0a0a0f;
+  --surface:     #12121a;
+  --card:        #1a1a26;
+  --card-hover:  #1f1f30;
+  --border:      #2a2a3f;
+  --accent:      #6c63ff;
+  --accent-dim:  #6c63ff44;
+  --accent-glow: #6c63ff22;
+  --gold:        #f5c842;
+  --green:       #22d3a0;
+  --red:         #ff5f6d;
+  --text:        #e8e8f0;
+  --muted:       #6b6b88;
+  --white:       #ffffff;
+  --font:        'Sora', sans-serif;
+  --mono:        'JetBrains Mono', monospace;
+  --r-sm:        8px;
+  --r-md:        12px;
+  --r-lg:        20px;
+  --r-xl:        28px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: 2px; background: var(--border);
+  outline: none; cursor: pointer; width: 100%;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent); cursor: pointer;
+  box-shadow: 0 0 8px var(--accent-dim);
+}
+
+input[type=text], input[type=email], input[type=password], textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  padding: 12px 16px;
+}
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+/* ── Animations ── */
+@keyframes fadeInUp  { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn    { from { opacity:0; }                             to { opacity:1; } }
+@keyframes slideUp   { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideDown { from { opacity:0; transform:translateY(-16px);} to { opacity:1; transform:translateY(0); } }
+@keyframes spin      { from { transform:rotate(0deg); }                to { transform:rotate(360deg); } }
+@keyframes pulse     { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+@keyframes shimmer   { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+@keyframes glow      { 0%,100% { box-shadow:0 0 16px var(--accent-dim); } 50% { box-shadow:0 0 32px var(--accent); } }
+
+.animate-fadeInUp { animation: fadeInUp  0.5s ease both; }
+.animate-fadeIn   { animation: fadeIn    0.4s ease both; }
+.animate-slideUp  { animation: slideUp   0.3s ease both; }
+.animate-spin     { animation: spin      1s linear infinite; }
+.animate-pulse    { animation: pulse     2s ease-in-out infinite; }
